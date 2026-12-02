@@ -1,0 +1,5 @@
+{
+  "name": "read-selection-aloud",
+  "owner": { "name": "RayBhro" },
+  "plugins": [{ "name": "read-aloud", "source": "./" }]
+}
