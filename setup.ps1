@@ -9,10 +9,13 @@ New-Item -ItemType Directory -Force $dest | Out-Null
 
 # kokoro-onnx supports Python 3.10 to 3.13.
 $py = $null
+# Probing a missing version writes to stderr, which must not stop the script.
+$ErrorActionPreference = 'Continue'
 foreach ($v in '3.13', '3.12', '3.11', '3.10') {
-  & py "-$v" -c "import sys" 2>$null
+  try { & py "-$v" -c "import sys" 2>&1 | Out-Null } catch { }
   if ($LASTEXITCODE -eq 0) { $py = $v; break }
 }
+$ErrorActionPreference = 'Stop'
 if (-not $py) { throw 'Python 3.10-3.13 is needed (python.org or the Microsoft Store), with the "py" launcher.' }
 
 Write-Host "Creating a private Python $py environment in $dest ..."
